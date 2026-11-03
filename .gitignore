@@ -1,0 +1,18 @@
+# Virtual Environment
+venv/
+env/
+
+output/
+results/
+*.zip
+*.csv
+
+ai-service/data/checkpoint-*/
+ai-service/data/*-final/
+ai-service/data/
+ai-service/models/
+
+# Python Caches
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
