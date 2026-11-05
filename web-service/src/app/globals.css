@@ -34,6 +34,18 @@
   --font-accent: var(--font-manrope);
 }
 
+html {
+  scroll-behavior: smooth;
+  /* Tinggi navbar sticky (sekitar 72px) + sedikit jarak. */
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background-color: var(--color-white);
   color: var(--color-text);
