@@ -9,10 +9,20 @@
   --color-text: #222222;
   --color-overlay: rgb(0 0 0 / 0.2);
   --color-sand: #e5cba3;
+  --color-ink: #0b1c30;
+  --color-muted: #444651;
+  --color-sky: #dce9ff;
+  --color-outline: #c5c5d3;
 
   --radius-card: 17.87px;
   --radius-card-inner: 12.51px;
   --radius-photo: 100px;
+  --radius-step: 20.8px;
+  --radius-banner: 28.8px;
+  --radius-input: 36px;
+  --radius-panel: 28.8px;
+  --radius-button: 9.6px;
+  --radius-tiny: 3.2px;
 }
 
 @theme inline {
@@ -20,6 +30,7 @@
   --font-heading: var(--font-cinzel);
   --font-tagline: var(--font-montserrat);
   --font-body: var(--font-dm-sans);
+  --font-accent: var(--font-manrope);
 }
 
 body {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   Cinzel,
   DM_Sans,
+  Manrope,
   Montserrat,
   Plus_Jakarta_Sans,
 } from "next/font/google";
@@ -25,6 +26,12 @@ const dmSans = DM_Sans({
   weight: ["400"],
 });
 
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  weight: ["700"],
+});
+
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
@@ -41,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${cinzel.variable} ${plusJakartaSans.variable} ${dmSans.variable} ${montserrat.variable} h-full antialiased`}
+      className={`${cinzel.variable} ${plusJakartaSans.variable} ${dmSans.variable} ${manrope.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
