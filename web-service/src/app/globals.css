@@ -9,12 +9,17 @@
   --color-text: #222222;
   --color-overlay: rgb(0 0 0 / 0.2);
   --color-sand: #e5cba3;
+
+  --radius-card: 17.87px;
+  --radius-card-inner: 12.51px;
+  --radius-photo: 100px;
 }
 
 @theme inline {
   --font-sans: var(--font-plus-jakarta-sans);
   --font-heading: var(--font-cinzel);
   --font-tagline: var(--font-montserrat);
+  --font-body: var(--font-dm-sans);
 }
 
 body {

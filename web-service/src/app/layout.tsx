@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Cinzel, Montserrat, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cinzel,
+  DM_Sans,
+  Montserrat,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 
 const cinzel = Cinzel({
@@ -12,6 +17,12 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  weight: ["400"],
 });
 
 const montserrat = Montserrat({
@@ -30,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${cinzel.variable} ${plusJakartaSans.variable} ${montserrat.variable} h-full antialiased`}
+      className={`${cinzel.variable} ${plusJakartaSans.variable} ${dmSans.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
