@@ -7,9 +7,16 @@
   --color-background: #faf8f5;
   --color-text: #222222;
   --color-overlay: rgb(0 0 0 / 0.2);
+  --color-sand: #e5cba3;
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta-sans);
+  --font-heading: var(--font-playfair-display-sc);
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-text);
+  font-family: var(--font-sans);
 }
