@@ -84,7 +84,7 @@ export default function SummarizerInput({
               type="button"
               disabled={isEmpty || isOverLimit}
               onClick={handleSubmit}
-              className="flex w-full items-center justify-center gap-[8.64px] rounded-full bg-primary px-[30.24px] py-[17.28px] text-lg font-medium text-white transition-[filter] hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100 sm:w-[293.92px] md:text-[23.04px]"
+              className="btn-lift flex w-full items-center justify-center gap-[8.64px] rounded-full bg-primary px-[30.24px] py-[17.28px] text-lg font-medium text-white enabled:hover:shadow-md hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100 sm:w-[293.92px] md:text-[23.04px]"
             >
               Ringkas Sekarang
               <Send aria-hidden="true" className="size-6 md:size-[28.8px]" />

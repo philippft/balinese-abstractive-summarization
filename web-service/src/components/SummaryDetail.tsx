@@ -93,7 +93,7 @@ export default function SummaryDetail({ item }: SummaryDetailProps) {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="flex items-center justify-center gap-[6.91px] rounded-button bg-primary px-[24.19px] py-[13.82px] text-[18.43px] font-medium text-background transition-[filter] hover:brightness-125"
+                className="btn-lift flex items-center justify-center gap-[6.91px] rounded-button bg-primary px-[24.19px] py-[13.82px] text-[18.43px] font-medium text-background enabled:hover:shadow-md hover:brightness-125"
               >
                 {isCopied ? (
                   <Check size={25.6} aria-hidden="true" />

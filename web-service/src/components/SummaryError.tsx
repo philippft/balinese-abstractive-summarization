@@ -58,7 +58,7 @@ export default function SummaryError({ text, onRetry }: SummaryErrorProps) {
               <button
                 type="button"
                 onClick={onRetry}
-                className="flex w-full items-center justify-center gap-3 rounded-full bg-primary px-[42px] py-[17.28px] text-lg font-medium text-background transition-[filter] hover:brightness-125 sm:w-auto md:text-[23.04px]"
+                className="btn-lift flex w-full items-center justify-center gap-3 rounded-full bg-primary px-[42px] py-[17.28px] text-lg font-medium text-background enabled:hover:shadow-md hover:brightness-125 sm:w-auto md:text-[23.04px]"
               >
                 <RotateCw size={24} aria-hidden="true" />
                 Coba Lagi

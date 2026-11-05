@@ -60,6 +60,77 @@
       visibility: hidden;
     }
   }
+
+  /* Hero: masuk berurutan (aksara, judul, paragraf, tombol), total < 1 detik. */
+  --animate-hero-in-1: hero-in 500ms ease-out 0ms backwards;
+  --animate-hero-in-2: hero-in 500ms ease-out 100ms backwards;
+  --animate-hero-in-3: hero-in 500ms ease-out 200ms backwards;
+  --animate-hero-in-4: hero-in 500ms ease-out 300ms backwards;
+  --animate-hero-image-in: hero-image-in 500ms ease-out backwards;
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Gambar ilustrasi (LCP) tidak pernah transparan penuh dan tidak ditunda. */
+  @keyframes hero-image-in {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Bunga kamboja mengambang pelan di HowItWorks. */
+  --animate-float-left: float-left 7s ease-in-out infinite;
+  --animate-float-right: float-right 8s ease-in-out infinite;
+
+  @keyframes float-left {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(4px, -8px) rotate(1deg);
+    }
+  }
+
+  @keyframes float-right {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(-4px, -8px) rotate(-1deg);
+    }
+  }
+}
+
+/* Tombol: naik sedikit saat hover, menekan sedikit saat diklik. */
+@utility btn-lift {
+  transition-property: translate, scale, box-shadow, filter;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover:not(:disabled) {
+      translate: 0 -2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: 0.98;
+    }
+  }
 }
 
 @theme inline {
@@ -82,10 +153,18 @@ html {
   }
 }
 
-/* Kunci scroll selama splash tampil; lepas otomatis begitu splash dihapus. */
-html:not([data-splash="seen"]):has(#splash) {
-  overflow: hidden;
-  scrollbar-gutter: stable;
+/* Hanya berlaku kalau JavaScript aktif, karena splash dihapus oleh JavaScript. */
+@media (scripting: enabled) {
+  /* Kunci scroll selama splash tampil; lepas otomatis begitu splash dihapus. */
+  html:not([data-splash="seen"]):has(#splash) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  /* Animasi hero baru mulai setelah splash selesai. */
+  html:not([data-splash="seen"]):has(#splash) .hero-gated {
+    animation-play-state: paused;
+  }
 }
 
 body {

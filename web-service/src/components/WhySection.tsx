@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Clock, Landmark, Sparkles, WandSparkles } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 const features = [
   {
@@ -36,17 +37,19 @@ export default function WhySection() {
       className="px-4 py-12 md:px-8 lg:py-[99px]"
     >
       <div className="mx-auto flex max-w-[1319px] flex-col items-center gap-8 lg:flex-row lg:gap-16">
-        <Image
-          src="/images/foto-pura.png"
-          alt="Pura Bali dengan meru bertingkat di tepi danau"
-          width={1833}
-          height={2399}
-          sizes="(min-width: 1024px) 360px, 100vw"
-          className="aspect-360/484 h-auto w-full max-w-90 shrink-0 rounded-tl-photo rounded-br-photo object-cover"
-        />
+        <Reveal className="w-full max-w-90 shrink-0">
+          <Image
+            src="/images/foto-pura.png"
+            alt="Pura Bali dengan meru bertingkat di tepi danau"
+            width={1833}
+            height={2399}
+            sizes="(min-width: 1024px) 360px, 100vw"
+            className="aspect-360/484 h-auto w-full rounded-tl-photo rounded-br-photo object-cover"
+          />
+        </Reveal>
 
         <div className="flex w-full flex-col gap-6 md:gap-[35.2px] lg:max-w-[895.4px]">
-          <div className="border-b-[1.65px] border-text/50 pb-[17.6px]">
+          <Reveal className="border-b-[1.65px] border-text/50 pb-[17.6px]">
             <h2
               id="judul-tentang"
               className="font-heading text-xl font-bold leading-[normal] text-text sm:text-3xl md:text-[39.6px]"
@@ -59,18 +62,24 @@ export default function WhySection() {
                 </span>
               </span>
             </h2>
-          </div>
+          </Reveal>
 
-          <p className="text-justify text-[15.4px] leading-[26.4px] text-black">
+          <Reveal
+            as="p"
+            delay={100}
+            className="text-justify text-[15.4px] leading-[26.4px] text-black"
+          >
             Hadir dengan teknologi cerdas yang mampu memproses bahasa Bali
             secara akurat, memberikan Anda pengalaman merangkum teks yang cepat,
             modern, dan praktis.
-          </p>
+          </Reveal>
 
           <ul className="grid gap-6 md:grid-cols-2 md:gap-x-10 md:gap-y-[39.6px] lg:grid-cols-1 xl:grid-cols-2 min-[1440px]:gap-x-[110px]">
-            {features.map(({ Icon, title, description }) => (
-              <li
+            {features.map(({ Icon, title, description }, index) => (
+              <Reveal
+                as="li"
                 key={title}
+                delay={index * 100}
                 className="flex min-h-[92.4px] gap-[17.6px] border-l-[3.3px] border-secondary px-[11px]"
               >
                 <div className="shrink-0 py-[13.2px] text-secondary">
@@ -84,7 +93,7 @@ export default function WhySection() {
                     {description}
                   </p>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

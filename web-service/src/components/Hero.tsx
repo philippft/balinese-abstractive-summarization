@@ -10,14 +10,14 @@ export default function Hero() {
           alt="Aksara Bali: Om Swastyastu"
           width={139}
           height={69}
-          className="h-auto w-20 md:w-29"
+          className="hero-gated h-auto w-20 animate-hero-in-1 motion-reduce:animate-none md:w-29"
         />
 
-        <h1 className="font-heading text-3xl font-bold leading-tight text-black md:text-[38.4px]">
+        <h1 className="hero-gated animate-hero-in-2 font-heading text-3xl font-bold leading-tight text-black motion-reduce:animate-none md:text-[38.4px]">
           Om Swastyastu
         </h1>
 
-        <p className="mt-4 max-w-254 text-base font-light leading-6 text-black md:text-xl">
+        <p className="hero-gated mt-4 max-w-254 animate-hero-in-3 text-base font-light leading-6 text-black motion-reduce:animate-none md:text-xl">
           BARING merupakan sistem peringkasan otomatis berbasis kecerdasan buatan
           yang membantu Anda menghasilkan ringkasan teks berbahasa Bali dari
           berbagai teks dalam hitungan detik.
@@ -25,7 +25,7 @@ export default function Hero() {
 
         <Link
           href="/ringkas"
-          className="mt-6 rounded-full bg-secondary-dark px-6 py-3 text-base font-semibold text-white transition-colors hover:brightness-90 md:mt-7 md:py-4 md:text-xl md:leading-5"
+          className="btn-lift hero-gated mt-6 animate-hero-in-4 rounded-full bg-secondary-dark px-6 py-3 text-base font-semibold text-white hover:shadow-md hover:brightness-90 motion-reduce:animate-none md:mt-7 md:py-4 md:text-xl md:leading-5"
         >
           Jelajahi Sekarang
         </Link>
@@ -37,7 +37,7 @@ export default function Hero() {
         width={1440}
         height={483}
         sizes="100vw"
-        className="mt-8 h-auto w-full object-cover md:-mt-[7.5vw]"
+        className="mt-8 h-auto w-full animate-hero-image-in object-cover motion-reduce:animate-none md:-mt-[7.5vw]"
         priority
       />
     </section>

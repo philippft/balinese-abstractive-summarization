@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 import {
   countCharacters,
   countWords,
@@ -28,7 +29,7 @@ export default function DemoSection() {
       className="relative -mt-5 rounded-t-3xl bg-background px-4 py-12 md:px-8 md:py-[72px] xl:px-24"
     >
       <div className="mx-auto flex max-w-312 flex-col items-center gap-8 md:gap-12">
-        <div className="flex flex-col items-center gap-4 text-center">
+        <Reveal className="flex flex-col items-center gap-4 text-center">
           <span className="rounded-full bg-primary px-4 py-2 text-sm font-medium leading-4 text-background">
             KECERDASAN BUATAN BAHASA BALI
           </span>
@@ -48,14 +49,16 @@ export default function DemoSection() {
               informasi pokok.
             </p>
           </div>
-        </div>
+        </Reveal>
 
         <div className="flex w-full flex-col items-center gap-6 lg:flex-row lg:items-stretch lg:justify-center lg:gap-[28.59px]">
-          {cards.map((card) => (
-            <article
+          {cards.map((card, index) => (
+            <Reveal
               key={card.title}
-              className="w-full rounded-card bg-secondary/50 px-4 py-[21.44px] md:px-[32.17px] lg:max-w-[551.28px] lg:flex-1"
+              delay={index * 100}
+              className="w-full lg:max-w-[551.28px] lg:flex-1"
             >
+            <article className="h-full rounded-card bg-secondary/50 px-4 py-[21.44px] transition duration-200 motion-safe:hover:-translate-y-1 md:px-[32.17px]">
               <div className="flex flex-col gap-[17.87px]">
                 <div className="flex flex-col gap-[14.3px]">
                   <div className="flex items-center gap-[7.15px]">
@@ -95,6 +98,7 @@ export default function DemoSection() {
                 </div>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

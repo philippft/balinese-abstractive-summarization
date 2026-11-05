@@ -56,7 +56,7 @@ export default function HistorySidebar({
       >
         <Link
           href="/ringkas"
-          className="flex items-center justify-center gap-[8.64px] rounded-lg bg-primary px-8 py-3 text-base font-medium text-background transition-[filter] hover:brightness-125"
+          className="btn-lift flex items-center justify-center gap-[8.64px] rounded-lg bg-primary px-8 py-3 text-base font-medium text-background hover:shadow-md hover:brightness-125"
         >
           <Plus size={20} aria-hidden="true" />
           Buat Ringkasan Baru
@@ -72,7 +72,7 @@ export default function HistorySidebar({
                   type="button"
                   aria-current={isActive ? "true" : undefined}
                   onClick={() => handleSelect(item.id)}
-                  className={`flex w-full flex-col rounded-lg border bg-background p-3 text-left transition-colors ${
+                  className={`flex w-full flex-col rounded-lg border bg-background p-3 text-left transition duration-200 motion-safe:hover:-translate-y-0.5 ${
                     isActive
                       ? "border-secondary bg-highlight/40 ring-1 ring-secondary"
                       : "border-primary/20 hover:border-primary/50"

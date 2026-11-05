@@ -126,7 +126,7 @@ export default function Navbar({ variant = "landing" }: NavbarProps) {
             {isApp && (
               <Link
                 href="/riwayat"
-                className="flex items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-base font-medium text-background transition-[filter] hover:brightness-125"
+                className="btn-lift flex items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-base font-medium text-background hover:shadow-md hover:brightness-125"
               >
                 <History size={13.5} aria-hidden="true" />
                 Riwayat

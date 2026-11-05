@@ -55,7 +55,7 @@ export default function Splash() {
           setIsDone(true);
         }
       }}
-      className="fixed inset-0 z-100 flex animate-splash-out items-center justify-center bg-white motion-reduce:animate-splash-out-reduced in-data-[splash=seen]:hidden"
+      className="fixed inset-0 z-100 flex animate-splash-out items-center justify-center bg-white motion-reduce:animate-splash-out-reduced in-data-[splash=seen]:hidden [@media(scripting:none)]:hidden"
     >
       <div className="flex flex-col items-center gap-4">
         <div className="flex animate-splash-logo flex-col items-center text-black motion-reduce:animate-none">
