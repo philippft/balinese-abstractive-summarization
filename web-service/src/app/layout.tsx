@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+
 import {
   Cinzel,
   DM_Sans,
@@ -38,6 +39,13 @@ const montserrat = Montserrat({
   weight: ["600"],
 });
 
+// Skrip inline biasa di <head> (bukan next/script beforeInteractive, yang di App
+// Router baru dijalankan saat hidrasi). Berjalan sebelum halaman tampil. Menandai kunjungan berulang dalam
+// satu sesi tab dengan data-splash="seen" supaya splash tidak sempat terlihat.
+// Kunjungan pertama yang bukan di "/" juga dihitung. Kalau sessionStorage tidak
+// bisa dipakai, splash dilewati.
+const splashGuardScript = `(function(){var d=document.documentElement;try{if(sessionStorage.getItem("baring-splash")){d.setAttribute("data-splash","seen")}else{sessionStorage.setItem("baring-splash","1");if(location.pathname!=="/"){d.setAttribute("data-splash","seen")}}}catch(e){d.setAttribute("data-splash","seen")}})();`;
+
 export const metadata: Metadata = {
   title: "BARING - Bali Ringkas",
   description:
@@ -49,8 +57,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="id"
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${cinzel.variable} ${plusJakartaSans.variable} ${dmSans.variable} ${manrope.variable} ${montserrat.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: splashGuardScript }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
