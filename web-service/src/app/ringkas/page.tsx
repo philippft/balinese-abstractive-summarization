@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import SummarizerInput from "@/components/SummarizerInput";
+import RingkasView from "@/components/RingkasView";
 
 export const metadata: Metadata = {
   title: "Ringkas Teks - BARING",
@@ -9,12 +9,18 @@ export const metadata: Metadata = {
     "Tempel teks berbahasa Bali dan dapatkan ringkasan abstraktif dalam hitungan detik.",
 };
 
-export default function RingkasPage() {
+type RingkasPageProps = {
+  searchParams: Promise<{ preview?: string | string[] }>;
+};
+
+export default async function RingkasPage({ searchParams }: RingkasPageProps) {
+  const { preview } = await searchParams;
+
   return (
     <>
       <Navbar variant="app" />
       <main className="flex-1">
-        <SummarizerInput />
+        <RingkasView initialView={preview === "error" ? "error" : "input"} />
       </main>
       <Footer />
     </>

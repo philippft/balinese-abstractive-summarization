@@ -2,18 +2,21 @@
 
 import Image from "next/image";
 import { Send } from "lucide-react";
-import { useState } from "react";
 import { countWords } from "@/lib/sample";
 
 const MAX_WORDS = 5000;
 
 type SummarizerInputProps = {
+  text: string;
+  onTextChange: (text: string) => void;
   onSubmit?: (text: string) => void;
 };
 
-export default function SummarizerInput({ onSubmit }: SummarizerInputProps) {
-  const [text, setText] = useState("");
-
+export default function SummarizerInput({
+  text,
+  onTextChange,
+  onSubmit,
+}: SummarizerInputProps) {
   const wordCount = countWords(text);
   const isEmpty = wordCount === 0;
   const isOverLimit = wordCount > MAX_WORDS;
@@ -64,7 +67,7 @@ export default function SummarizerInput({ onSubmit }: SummarizerInputProps) {
             id="teks-asli"
             aria-describedby="teks-asli-bantuan"
             value={text}
-            onChange={(event) => setText(event.target.value)}
+            onChange={(event) => onTextChange(event.target.value)}
             placeholder="Tempel atau ketik teks berbahasa Bali seperti cerita rakyat (satua), artikel berita, atau naskah pidato di sini untuk diringkas..."
             className="h-80 w-full resize-none rounded-input border border-black bg-background px-5 pb-5 pt-6 text-base text-text placeholder:text-text/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary md:h-[455px] md:px-9 md:pb-8 md:pt-[42px] md:text-xl"
           />

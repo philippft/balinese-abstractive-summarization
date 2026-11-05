@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ChevronDown, Copy, CirclePlus } from "lucide-react";
+import { Check, Copy, CirclePlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import SourceTextBox from "@/components/SourceTextBox";
 import type { RiwayatItem } from "@/lib/sample-history";
 
 type SummaryDetailProps = {
@@ -18,7 +19,7 @@ const badgeClassName =
   "rounded-full bg-primary px-[12.8px] py-[3.2px] text-[12.8px] font-medium leading-[19.2px] text-background";
 
 export default function SummaryDetail({ item }: SummaryDetailProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
+
   const [isCopied, setIsCopied] = useState(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -63,44 +64,10 @@ export default function SummaryDetail({ item }: SummaryDetailProps) {
       </header>
 
       <div className="flex w-full max-w-[846.4px] flex-col gap-[19.2px]">
-        <section className="flex flex-col gap-[12.8px]">
-          <div className="flex flex-col gap-[4.8px]">
-            <div className="flex items-center gap-[11.2px]">
-              <h2 className="text-[19.2px] font-semibold leading-[19.2px] text-black">
-                Teks Sumber
-              </h2>
-              <span className={badgeClassName}>
-                {item.jumlahKataSumber.toLocaleString("id-ID")} Kata
-              </span>
-            </div>
-            <p className="font-body text-[12.8px] text-text">
-              Naskah utuh Bahasa Bali sebelum diringkas
-            </p>
-          </div>
-
-          <div className={`flex flex-col items-center gap-[12.8px] ${textBoxClassName}`}>
-            <p
-              id="teks-sumber"
-              className={`${textClassName} ${isExpanded ? "" : "line-clamp-2"}`}
-            >
-              {item.teksSumber}
-            </p>
-            <button
-              type="button"
-              aria-expanded={isExpanded}
-              aria-controls="teks-sumber"
-              onClick={() => setIsExpanded((open) => !open)}
-              className="flex items-center justify-center gap-[3.2px] rounded-tiny text-[12.8px] leading-4 tracking-[0.0041em] text-muted transition-colors hover:text-primary"
-            >
-              {isExpanded ? "Sembunyikan teks" : "Lihat teks lengkap"}
-              <ChevronDown
-                size={14.4}
-                aria-hidden="true"
-                className={`transition-transform ${isExpanded ? "rotate-180" : ""}`}
-              />
-            </button>
-          </div>
-        </section>
+        <SourceTextBox
+          text={item.teksSumber}
+          wordCount={item.jumlahKataSumber}
+        />
 
         <section className="flex flex-col gap-[12.8px]">
           <div className="flex flex-col gap-[4.8px]">
