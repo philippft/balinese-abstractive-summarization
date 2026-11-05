@@ -3,6 +3,7 @@
 @theme {
   --color-primary: #25213e;
   --color-secondary: #c99644;
+  --color-secondary-dark: #bc914d;
   --color-highlight: #ffedb9;
   --color-background: #faf8f5;
   --color-text: #222222;
@@ -12,11 +13,12 @@
 
 @theme inline {
   --font-sans: var(--font-plus-jakarta-sans);
-  --font-heading: var(--font-playfair-display-sc);
+  --font-heading: var(--font-cinzel);
+  --font-tagline: var(--font-montserrat);
 }
 
 body {
-  background-color: var(--color-background);
+  background-color: var(--color-white);
   color: var(--color-text);
   font-family: var(--font-sans);
 }

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Playfair_Display_SC, Plus_Jakarta_Sans } from "next/font/google";
+import { Cinzel, Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const playfairDisplaySC = Playfair_Display_SC({
-  variable: "--font-playfair-display-sc",
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
   subsets: ["latin"],
   weight: ["400", "700"],
 });
@@ -11,6 +11,13 @@ const playfairDisplaySC = Playfair_Display_SC({
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  weight: ["600"],
 });
 
 export const metadata: Metadata = {
@@ -23,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${playfairDisplaySC.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${cinzel.variable} ${plusJakartaSans.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
