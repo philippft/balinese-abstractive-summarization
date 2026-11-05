@@ -1,0 +1,41 @@
+# Project: Satua Bali Summarizer (Frontend)
+
+Website untuk meringkas teks Satua Bali (abstractive summarization).
+Ini adalah tugas kuliah/penelitian. Prioritaskan kode yang sederhana dan mudah dipahami.
+
+## Stack
+- Next.js (App Router), React, TypeScript
+- Tailwind CSS v4 (konfigurasi di src/app/globals.css lewat @theme, tidak ada tailwind.config)
+- Database (opsional, nanti): Neon Postgres
+
+## Struktur folder
+- src/app/            -> halaman dan route (page.tsx, layout.tsx)
+- src/app/api/        -> route handler tipis (tanpa logic ML)
+- src/components/     -> komponen UI yang dipakai ulang (Navbar, Button, Card, dll.)
+- src/lib/            -> fungsi bantu dan tipe data
+- Jangan membuat folder baru di luar struktur ini tanpa alasan jelas.
+
+## Aturan UI
+- Semua styling pakai Tailwind CSS. Jangan pakai CSS terpisah atau library UI lain kecuali diminta.
+- Warna, font, dan radius WAJIB memakai token dari @theme di globals.css
+  (contoh: bg-primary, text-secondary). Jangan hardcode kode warna hex di komponen.
+- Satu komponen satu file, nama file PascalCase (Navbar.tsx).
+- Desain harus responsive (mobile dulu, lalu md: dan lg:).
+- Gunakan Server Component secara default. Tambahkan "use client" hanya jika butuh
+  state, event handler, atau hook browser.
+
+## Aturan API
+- Frontend hanya memanggil /api/summarize (POST).
+- Request:  { "text": string }
+- Response: { "summary": string }
+- Jika error: { "error": string } dengan status HTTP yang sesuai.
+- Untuk saat ini route /api/summarize berisi MOCK (jeda 1-2 detik, hasil palsu).
+- Nanti route ini hanya meneruskan request ke FastAPI lewat process.env.AI_API_URL.
+- Jangan menaruh logic ML/AI di Next.js. Jangan pakai prefix NEXT_PUBLIC_ untuk URL API.
+
+## Konvensi kode
+- TypeScript strict, hindari tipe `any`.
+- Tangani state loading, error, dan hasil kosong pada setiap komponen yang memanggil API.
+- Teks antarmuka dalam bahasa Indonesia.
+- Jangan install dependency baru tanpa bilang dulu alasannya.
+- Kerjakan satu tugas kecil per permintaan, jangan mengubah file yang tidak berkaitan.
