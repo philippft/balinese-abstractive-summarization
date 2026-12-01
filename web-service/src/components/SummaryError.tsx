@@ -7,9 +7,14 @@ import { countWords } from "@/lib/sample";
 type SummaryErrorProps = {
   text: string;
   onRetry: () => void;
+  errorMessage?: string;
 };
 
-export default function SummaryError({ text, onRetry }: SummaryErrorProps) {
+export default function SummaryError({
+  text,
+  onRetry,
+  errorMessage,
+}: SummaryErrorProps) {
   return (
     <section className="px-4 py-8 md:px-12 md:py-16 lg:px-[120px]">
       <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-8 md:gap-12">
@@ -49,9 +54,8 @@ export default function SummaryError({ text, onRetry }: SummaryErrorProps) {
               Teks Tidak Dapat Diringkas
             </h2>
             <p className="text-center font-body text-base leading-7 text-text md:text-xl md:leading-9">
-              Sistem BARING mengalami kendala teknis. Silakan periksa kembali
-              panjang teks Anda atau periksa koneksi internet, lalu coba
-              kembali.
+              {errorMessage ||
+                "Sistem BARING mengalami kendala teknis. Silakan periksa kembali panjang teks Anda atau periksa koneksi internet, lalu coba kembali."}
             </p>
 
             <div className="flex w-full flex-col items-center justify-center gap-6">

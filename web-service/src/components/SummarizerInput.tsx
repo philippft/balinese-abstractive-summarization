@@ -6,24 +6,31 @@ import { countWords } from "@/lib/sample";
 
 const MAX_WORDS = 5000;
 
+export type SummarizeModel = "best" | "goto";
+
 type SummarizerInputProps = {
   text: string;
   onTextChange: (text: string) => void;
   onSubmit?: (text: string) => void;
+  isLoading?: boolean;
+  model?: SummarizeModel;
+  onModelChange?: (model: SummarizeModel) => void;
 };
 
 export default function SummarizerInput({
   text,
   onTextChange,
   onSubmit,
+  isLoading = false,
+  model = "best",
+  onModelChange,
 }: SummarizerInputProps) {
   const wordCount = countWords(text);
   const isEmpty = wordCount === 0;
   const isOverLimit = wordCount > MAX_WORDS;
 
   function handleSubmit() {
-    // TODO: hubungkan ke POST /api/summarize di tahap berikutnya.
-    // Untuk saat ini hanya meneruskan teks ke onSubmit (jika ada).
+    if (isLoading || isEmpty || isOverLimit) return;
     onSubmit?.(text);
   }
 
@@ -73,20 +80,53 @@ export default function SummarizerInput({
           />
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p aria-live="polite" className="text-base text-black md:text-xl">
-              <span className={isOverLimit ? "text-red-600" : undefined}>
-                {wordCount.toLocaleString("id-ID")}
-              </span>{" "}
-              / {MAX_WORDS.toLocaleString("id-ID")} Kata
-            </p>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+              <p aria-live="polite" className="text-base text-black md:text-xl">
+                <span className={isOverLimit ? "text-red-600" : undefined}>
+                  {wordCount.toLocaleString("id-ID")}
+                </span>{" "}
+                / {MAX_WORDS.toLocaleString("id-ID")} Kata
+              </p>
+
+              <div
+                role="group"
+                aria-label="Pilih model ringkasan"
+                className="inline-flex w-fit rounded-full border border-black bg-background p-1"
+              >
+                <button
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => onModelChange?.("best")}
+                  className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                    model === "best"
+                      ? "bg-primary text-white"
+                      : "text-text hover:bg-black/5"
+                  }`}
+                >
+                  Best Model
+                </button>
+                <button
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => onModelChange?.("goto")}
+                  className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                    model === "goto"
+                      ? "bg-primary text-white"
+                      : "text-text hover:bg-black/5"
+                  }`}
+                >
+                  GoTo
+                </button>
+              </div>
+            </div>
 
             <button
               type="button"
-              disabled={isEmpty || isOverLimit}
+              disabled={isEmpty || isOverLimit || isLoading}
               onClick={handleSubmit}
               className="btn-lift flex w-full items-center justify-center gap-[8.64px] rounded-full bg-primary px-[30.24px] py-[17.28px] text-lg font-medium text-white enabled:hover:shadow-md hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100 sm:w-[293.92px] md:text-[23.04px]"
             >
-              Ringkas Sekarang
+              {isLoading ? "Meringkas..." : "Ringkas Sekarang"}
               <Send aria-hidden="true" className="size-6 md:size-[28.8px]" />
             </button>
           </div>
